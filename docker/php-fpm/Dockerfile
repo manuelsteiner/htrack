@@ -1,4 +1,4 @@
-FROM php:8.5-fpm-trixie
+FROM php:8.5.13-fpm-trixie
 
 # Arguments defined in docker-compose.yml
 ARG user
