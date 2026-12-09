@@ -1,0 +1,17 @@
+# Production images copy the source (docker/php-fpm/Dockerfile). Nothing
+# local, secret or generated goes in.
+.git
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+storage
+database/*.sqlite
+tests
+.phpunit*
+.claude
+docker-compose*.yml

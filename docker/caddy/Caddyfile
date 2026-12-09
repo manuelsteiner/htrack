@@ -1,10 +1,24 @@
-# Replace `:80` with your domain (e.g. `htrack.example.com`) to enable
-# Caddy's automatic HTTPS via Let's Encrypt. When using a domain, also
-# uncomment the 443 port mappings in docker-compose.caddy.yml.
+# Used by both the dev compose stack (mounted) and the production web image
+# (copied in). Plain HTTP: TLS is the job of whatever sits in front (Traefik
+# in production, nothing locally).
+{
+	# Trust X-Forwarded-* from the reverse proxy in front. Without this,
+	# php_fastcgi replaces them, Laravel sees http:// and generates http://
+	# URLs (OAuth metadata for the MCP connector included).
+	servers {
+		trusted_proxies static private_ranges
+	}
+	admin off
+}
+
 :80 {
 	root * /var/www/public
 
 	encode gzip zstd
+
+	# Vite's build output has content hashes in its file names.
+	header /build/* Cache-Control "public, max-age=31536000, immutable"
+	header -Server
 
 	php_fastcgi php-fpm:9000
 
