@@ -55,7 +55,11 @@ COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --no-progress
 COPY . .
-RUN composer dump-autoload --optimize --no-dev --no-interaction
+# The source may come from a read-only location (a Nix store path, as on
+# the infra VMs), and COPY keeps those modes. Give the owner write access
+# back, or bootstrap/cache stays unwritable for Laravel's caches.
+RUN chmod -R u+w . && \
+    composer dump-autoload --optimize --no-dev --no-interaction
 
 FROM base AS app
 RUN apk add --no-cache su-exec && \
