@@ -18,7 +18,7 @@ ARG uid=1000
 # filter, iconv, mbstring, openssl, session, sodium, tokenizer; the database
 # needs pdo_sqlite) is compiled into the official image already, so unlike
 # the old Debian image there is no compiler, no pecl and no apt here.
-FROM php:8.5.13-fpm-alpine@sha256:cb7b14ce4f380d9c3785a6a5c88fb1624026bdf6c907c5620605809cc541adc5 AS base
+FROM php:8.5.14-fpm-alpine@sha256:62255a05502384823e12c0bc74adf9b02c18b697c0a3d0d769f649cb2630b3c9 AS base
 WORKDIR /var/www
 
 FROM composer:2.11.3@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50 AS composer
